@@ -1,0 +1,15 @@
+# CUDA wheels installed separately; known-compatible upstream reproduction stack.
+numpy==1.26.4
+scipy==1.14.1
+scikit-learn==1.5.2
+opencv-python==4.10.0.84
+Pillow==11.0.0
+matplotlib==3.9.2
+pandas==2.2.3
+faiss-cpu==1.7.4
+tqdm==4.67.1
+tifffile==2024.9.20
+PyYAML==6.0.2
+pytest==8.3.4
+requests==2.32.3
+psutil==6.1.0

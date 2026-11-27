@@ -1,0 +1,13 @@
+.venv/
+data/
+artifacts/anomalydino/
+artifacts/part1_checks/
+artifacts/pytest-tmp/
+artifacts/environment.json
+demo_output/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+*.part
+*.tmp

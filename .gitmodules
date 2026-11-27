@@ -1,0 +1,9 @@
+[submodule "external/AnomalyDINO"]
+	path = external/AnomalyDINO
+	url = https://github.com/dammsi/AnomalyDINO.git
+[submodule "external/spot-diff"]
+	path = external/spot-diff
+	url = https://github.com/amazon-science/spot-diff.git
+[submodule "external/dinov2"]
+	path = external/dinov2
+	url = https://github.com/facebookresearch/dinov2.git

@@ -1,0 +1,13 @@
+{
+  "categories": ["candle", "capsules", "cashew", "chewinggum", "fryum", "pipe_fryum"],
+  "shots": [1, 2, 4, 8],
+  "seeds": [0, 1, 2],
+  "resolution": 448,
+  "backbone": "dinov2_vits14",
+  "preprocess": "agnostic",
+  "calibration_count": 20,
+  "threshold_quantile": 0.95,
+  "std_ddof": 1,
+  "test_time_score_normalization": false,
+  "improvement_gate": "BLOCKED_UNTIL_BASELINE_VALIDATION_PASSES"
+}

@@ -1,0 +1,6 @@
+{
+  "verdict": "PASS",
+  "official_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+  "manifest_sha256": "0532d3841662fce7a18a330b7a6c4aff6582c09dc868b1a9b315925c0b58cd23",
+  "prepared_images": 4205
+}

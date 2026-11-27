@@ -1,0 +1,23 @@
+{
+  "scope": "capsules only; 12 unchanged baseline runs; existing comparison categories read only",
+  "fixed_files": {
+    "configs/template_smoke.json": "62aa22c0d8eeaf84e2a8de48114a95e32756afcaae44f93f502c5971c10a5c51",
+    "artifacts/manifest.json": "0532d3841662fce7a18a330b7a6c4aff6582c09dc868b1a9b315925c0b58cd23",
+    "src/cvad/template.py": "6ba00aa8769008eb6c8d26972f5c7d8c6bd1d572ce578700d65e1b6a2a2a417f",
+    "src/cvad/common.py": "1ea8d7c294224c22991d19ff9b81fce8dad43987154c1bbb0b9d93d76ec33875",
+    "src/cvad/metrics.py": "c91bf9be0cf55002891a1f21a45d07433b6f5d12ba9cc7d68c237f22c6727fa6"
+  },
+  "shots": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "ecc_started": false,
+  "part2_started": false
+}

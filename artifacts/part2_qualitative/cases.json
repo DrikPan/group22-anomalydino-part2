@@ -1,0 +1,68 @@
+{
+  "shot": 8,
+  "seed": 0,
+  "selection": "worst threshold margin per category, then five worst distinct categories",
+  "display_only_heatmap_scale": [
+    0,
+    0.6
+  ],
+  "visual_review": "PASS_ASSISTANT_INSPECTION",
+  "cases": [
+    {
+      "category": "pipe_fryum",
+      "image": "pipe_fryum/test/good/400.JPG",
+      "label": 0,
+      "score": 0.2938928658312017,
+      "threshold": 0.14808126010678035,
+      "decision": "NG",
+      "error": "false positive",
+      "difficulty_margin_normalized": -0.9846729128269008,
+      "defect_area_fraction": 0.0
+    },
+    {
+      "category": "chewinggum",
+      "image": "chewinggum/test/good/342.JPG",
+      "label": 0,
+      "score": 0.24728136758009592,
+      "threshold": 0.1375134681661924,
+      "decision": "NG",
+      "error": "false positive",
+      "difficulty_margin_normalized": -0.7982338084968023,
+      "defect_area_fraction": 0.0
+    },
+    {
+      "category": "candle",
+      "image": "candle/test/good/0427.JPG",
+      "label": 0,
+      "score": 0.24157057025215842,
+      "threshold": 0.15173352387818423,
+      "decision": "NG",
+      "error": "false positive",
+      "difficulty_margin_normalized": -0.5920711789841366,
+      "defect_area_fraction": 0.0
+    },
+    {
+      "category": "cashew",
+      "image": "cashew/test/bad/075.JPG",
+      "label": 1,
+      "score": 0.10876180529594422,
+      "threshold": 0.17079494506120682,
+      "decision": "OK",
+      "error": "false negative",
+      "difficulty_margin_normalized": -0.3632024340242162,
+      "defect_area_fraction": 0.0002783295421779387
+    },
+    {
+      "category": "fryum",
+      "image": "fryum/test/good/337.JPG",
+      "label": 0,
+      "score": 0.13100847800572712,
+      "threshold": 0.11385074237982433,
+      "decision": "NG",
+      "error": "false positive",
+      "difficulty_margin_normalized": -0.15070376588904302,
+      "defect_area_fraction": 0.0
+    }
+  ],
+  "review_record": "artifacts/part2_qualitative/visual_review.md"
+}
