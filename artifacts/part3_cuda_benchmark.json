@@ -1,0 +1,2478 @@
+{
+  "status": "COMPLETE",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "threads": 4,
+  "batch_size": 1,
+  "shot": 8,
+  "seed": 0,
+  "short_edge": 448,
+  "samples_per_category": 20,
+  "warmup_calls_per_method_category": 5,
+  "scope": "disk RGB load + geometry + model/features + NN/matching + scoring + native-resolution heatmap; excludes bank setup and output saving",
+  "memory": "PyTorch allocated and reserved bytes, reset before each timed prediction after warming the common model and bank",
+  "inputs": "Same 20 normal calibration files per category as the local Part 1/2 benchmark",
+  "design": "Two end-to-end calls per image. Their order alternates. The exact same CUDA feature/CPU FAISS path executes with only the CPU image aggregation function replaced.",
+  "source_part2_benchmark_sha256": "19682acf33abc7bb52c541e684b80fc3db9c857ceadfc6fbe3b7939dad591799",
+  "manifest_sha256": "0532d3841662fce7a18a330b7a6c4aff6582c09dc868b1a9b315925c0b58cd23",
+  "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "score_source_sha256": "802f04b5c3b9979eee3d808a44517611f0ce0d200252d750ba13223ab98c3fdd",
+  "categories": {
+    "candle": {
+      "references": [
+        "candle/train/good/0023.JPG",
+        "candle/train/good/0025.JPG",
+        "candle/train/good/0028.JPG",
+        "candle/train/good/0029.JPG",
+        "candle/train/good/0030.JPG",
+        "candle/train/good/0031.JPG",
+        "candle/train/good/0032.JPG",
+        "candle/train/good/0033.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "candle/train/good/0000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.38299320000078296,
+            "score": 0.09654742479324341,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3964676999967196,
+            "score": 0.10410404205322266,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.401546099994448,
+            "score": 0.18635660409927368,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.42775219999748515,
+            "score": 0.15400587970560248,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4160784000050626,
+            "score": 0.10264954241839322,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4154774000053294,
+            "score": 0.13084352016448975,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4085142000039923,
+            "score": 0.1884114146232605,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.402246900004684,
+            "score": 0.15161362019452182,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4144146000035107,
+            "score": 0.1308045441454107,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.40282500000466825,
+            "score": 0.1621115505695343,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4017364000028465,
+            "score": 0.1497378647327423,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4023107000029995,
+            "score": 0.12515124407681552,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0006.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.412858600000618,
+            "score": 0.11809844862331044,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.417679499994847,
+            "score": 0.13636770844459534,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0007.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.424730400001863,
+            "score": 0.14750289916992188,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.46860390000074403,
+            "score": 0.10834451155229048,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0008.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.398047000002407,
+            "score": 0.13648508895527234,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3940812000000733,
+            "score": 0.17694240808486938,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0009.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.39596390000224346,
+            "score": 0.13436377048492432,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3955335999999079,
+            "score": 0.10787549343976108,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0010.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4047830999988946,
+            "score": 0.1087366830218922,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4005626999933156,
+            "score": 0.12027311325073242,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0012.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4006756000017049,
+            "score": 0.11983442306518555,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4062714000028791,
+            "score": 0.10698094693097202,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0014.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4012494000053266,
+            "score": 0.12925433570688422,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4143247000029078,
+            "score": 0.15484410524368286,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0015.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4033980999956839,
+            "score": 0.1484394073486328,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.40395219999481924,
+            "score": 0.1103137352249839,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.40211949999502394,
+            "score": 0.11094703999432651,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4021428999985801,
+            "score": 0.14547961950302124,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4003454000048805,
+            "score": 0.21945825219154358,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4046765000020969,
+            "score": 0.12846336581490256,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4189710999999079,
+            "score": 0.11087458242069591,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4184486000012839,
+            "score": 0.12760955095291138,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4618380999963847,
+            "score": 0.13678625226020813,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.39893279999523656,
+            "score": 0.10765070806850087,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.40054410000448115,
+            "score": 0.13266096873716873,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.39949219999834895,
+            "score": 0.15204238891601562,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        },
+        {
+          "image": "candle/train/good/0022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3991452000045683,
+            "score": 0.19160780310630798,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4027127000008477,
+            "score": 0.11873726411299272,
+            "peak_gpu_allocated_bytes": 118320640,
+            "peak_gpu_reserved_bytes": 138412032
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.4082525950008858,
+          "peak_gpu_allocated_bytes": 118320640,
+          "peak_gpu_reserved_bytes": 138412032
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.40796976500023446,
+          "peak_gpu_allocated_bytes": 118320640,
+          "peak_gpu_reserved_bytes": 138412032
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 9.861859408266671e-07
+    },
+    "capsules": {
+      "references": [
+        "capsules/train/good/023.JPG",
+        "capsules/train/good/025.JPG",
+        "capsules/train/good/028.JPG",
+        "capsules/train/good/029.JPG",
+        "capsules/train/good/030.JPG",
+        "capsules/train/good/031.JPG",
+        "capsules/train/good/032.JPG",
+        "capsules/train/good/033.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "capsules/train/good/000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.575004699996498,
+            "score": 0.1049569050470988,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5722308000040357,
+            "score": 0.11958837509155273,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.5829053999987082,
+            "score": 0.2850322524706523,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.6159267000039108,
+            "score": 0.15623555183410645,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.6132880000004661,
+            "score": 0.12312077283859253,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.6235157000046456,
+            "score": 0.15879436333974203,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.622722000000067,
+            "score": 0.1604573925336202,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5999628999998095,
+            "score": 0.1167325774828593,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.5806707999945502,
+            "score": 0.10291537841161093,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5784043000021484,
+            "score": 0.12270406881968181,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.5668261000027996,
+            "score": 0.19183711210886636,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5682135000024573,
+            "score": 0.136098317305247,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/006.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.6223775999969803,
+            "score": 0.0996532956759135,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.6311303999973461,
+            "score": 0.11778537432352702,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/007.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.6675579000002472,
+            "score": 0.13297226031621298,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.6127947999993921,
+            "score": 0.11016871531804402,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/008.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.5782352999958675,
+            "score": 0.10592439572016397,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.6036544000016875,
+            "score": 0.12292991081873576,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/009.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.570364300001529,
+            "score": 0.13941174745559692,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5714300000036019,
+            "score": 0.12218139568964641,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/010.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.605042199997115,
+            "score": 0.10213043689727783,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5871217999956571,
+            "score": 0.11406336228052776,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/012.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.5820712999993702,
+            "score": 0.13235588868459067,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.594804699998349,
+            "score": 0.11294644276301066,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/014.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.5713879000031739,
+            "score": 0.10351752042770386,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5813527999998769,
+            "score": 0.1391961375872294,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/015.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.6161921999955666,
+            "score": 0.1293087601661682,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.626629900005355,
+            "score": 0.11338231960932414,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.5906044000003021,
+            "score": 0.12754500309626263,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5672277999983635,
+            "score": 0.17111802101135254,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.585848700000497,
+            "score": 0.1286045511563619,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5833268999995198,
+            "score": 0.11323558886845907,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.6280754999970668,
+            "score": 0.1122303326924642,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.6432034999961616,
+            "score": 0.12194518248240153,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.5990883999984362,
+            "score": 0.162765105565389,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5809124000006705,
+            "score": 0.12322893142700195,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.5843498999965959,
+            "score": 0.10350883801778157,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.5818350999979884,
+            "score": 0.13078866402308145,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "capsules/train/good/022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.5857342000017525,
+            "score": 0.11699243386586507,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.5888583999985713,
+            "score": 0.1048610011736552,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.5945948249995127,
+          "peak_gpu_allocated_bytes": 126327808,
+          "peak_gpu_reserved_bytes": 159383552
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.5974493549998442,
+          "peak_gpu_allocated_bytes": 126327808,
+          "peak_gpu_reserved_bytes": 159383552
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 3.894170125251506e-07
+    },
+    "cashew": {
+      "references": [
+        "cashew/train/good/024.JPG",
+        "cashew/train/good/025.JPG",
+        "cashew/train/good/026.JPG",
+        "cashew/train/good/027.JPG",
+        "cashew/train/good/028.JPG",
+        "cashew/train/good/029.JPG",
+        "cashew/train/good/030.JPG",
+        "cashew/train/good/031.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "cashew/train/good/000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.31884319999517174,
+            "score": 0.12728328108787537,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3180738000010024,
+            "score": 0.16613563895225525,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3263396999973338,
+            "score": 0.19300547242164612,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.32100229999923613,
+            "score": 0.15002488493919372,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.33471299999655457,
+            "score": 0.11406388282775878,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.328423599996313,
+            "score": 0.1680348515510559,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.33097930000076303,
+            "score": 0.17416614294052124,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.32760509999934584,
+            "score": 0.137871915102005,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.32771829999546753,
+            "score": 0.1213244616985321,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.32440370000404073,
+            "score": 0.1478608250617981,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3260480000026291,
+            "score": 0.14228162169456482,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3305541000008816,
+            "score": 0.11753377318382263,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/007.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3236373999970965,
+            "score": 0.1121862530708313,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3225894999995944,
+            "score": 0.13544154167175293,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/008.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.32949509999889415,
+            "score": 0.151330828666687,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3228536000024178,
+            "score": 0.10838482975959778,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/009.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3392712999993819,
+            "score": 0.10708855390548706,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3254515000007814,
+            "score": 0.12655332684516907,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/010.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3312925999998697,
+            "score": 0.12781405448913574,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.331099399998493,
+            "score": 0.11220796704292298,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/011.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3338052999970387,
+            "score": 0.1130407452583313,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3282729999991716,
+            "score": 0.17135471105575562,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/014.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3354560000007041,
+            "score": 0.1584693193435669,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3305862999986857,
+            "score": 0.1196354329586029,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/015.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3301110000029439,
+            "score": 0.10211914777755737,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3317022999981418,
+            "score": 0.1500871777534485,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/016.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.34269449999555945,
+            "score": 0.15792468190193176,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3359180000043125,
+            "score": 0.12885047793388366,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.32509030000073835,
+            "score": 0.18462095856666566,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.32218250000005355,
+            "score": 0.22582107782363892,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3260255999994115,
+            "score": 0.1678733229637146,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.329240099999879,
+            "score": 0.13576118350028993,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.33096320000186097,
+            "score": 0.17006714940071105,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.32810869999957504,
+            "score": 0.21006053686141968,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.33399520000239136,
+            "score": 0.165201336145401,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.32872910000151023,
+            "score": 0.11582168936729431,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.32940669999516103,
+            "score": 0.1304232120513916,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.32605290000356035,
+            "score": 0.1574307680130005,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "cashew/train/good/022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3414076999979443,
+            "score": 0.13180884718894958,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.33087130000058096,
+            "score": 0.11530750393867492,
+            "peak_gpu_allocated_bytes": 117704704,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.3291009499993379,
+          "peak_gpu_allocated_bytes": 117704704,
+          "peak_gpu_reserved_bytes": 159383552
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.32894975999988674,
+          "peak_gpu_allocated_bytes": 117704704,
+          "peak_gpu_reserved_bytes": 159383552
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 8.285045623723786e-07
+    },
+    "chewinggum": {
+      "references": [
+        "chewinggum/train/good/023.JPG",
+        "chewinggum/train/good/024.JPG",
+        "chewinggum/train/good/025.JPG",
+        "chewinggum/train/good/026.JPG",
+        "chewinggum/train/good/027.JPG",
+        "chewinggum/train/good/028.JPG",
+        "chewinggum/train/good/029.JPG",
+        "chewinggum/train/good/030.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "chewinggum/train/good/000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3594548999972176,
+            "score": 0.10710802674293518,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.35979860000225017,
+            "score": 0.13394812742869058,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.35895210000308,
+            "score": 0.13549411296844482,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3526674000022467,
+            "score": 0.11743693550427754,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.37093560000357684,
+            "score": 0.11381823321183522,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3590734999961569,
+            "score": 0.14521620670954385,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3624762999970699,
+            "score": 0.14251051346460977,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3605366999981925,
+            "score": 0.11942641933759053,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3594379999994999,
+            "score": 0.11791283388932546,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3605953000005684,
+            "score": 0.17280828952789307,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.365256800003408,
+            "score": 0.12595256169637045,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.37021180000010645,
+            "score": 0.09146473308404286,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/007.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3709681000036653,
+            "score": 0.11206454038619995,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3750639999998384,
+            "score": 0.15164325634638467,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/008.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.35931940000591567,
+            "score": 0.1425480842590332,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.35860349999711616,
+            "score": 0.1138933797677358,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/009.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.36412290000589564,
+            "score": 0.11192957560221355,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.36536319999868283,
+            "score": 0.12631781895955405,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/010.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.37842280000040773,
+            "score": 0.14330893754959106,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.38500049999856856,
+            "score": 0.10926347474257152,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/011.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.39986990000033984,
+            "score": 0.10377740363279979,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.38492740000219783,
+            "score": 0.13660170634587607,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/014.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.36936710000009043,
+            "score": 0.12899126609166464,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.36778100000083214,
+            "score": 0.10416687031586964,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/015.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.35422420000395505,
+            "score": 0.10548890133698781,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3547390000021551,
+            "score": 0.12503061691919962,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/016.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3719788000016706,
+            "score": 0.19125672181447348,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3719557000003988,
+            "score": 0.1379059155782064,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.376334600005066,
+            "score": 0.09244465827941895,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.36470169999665814,
+            "score": 0.1447353959083557,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3642094000024372,
+            "score": 0.14070910215377808,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3638518000007025,
+            "score": 0.11606821417808533,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3660719999970752,
+            "score": 0.11477218568325043,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.36793999999645166,
+            "score": 0.13818411032358804,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.35628449999785516,
+            "score": 0.1369252602259318,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3693679999996675,
+            "score": 0.11318866908550262,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.35899690000223927,
+            "score": 0.13749299943447113,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.35665500000322936,
+            "score": 0.21167721350987753,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "chewinggum/train/good/022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.37071409999771276,
+            "score": 0.11483148733774821,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.36501290000160225,
+            "score": 0.0935653845469157,
+            "peak_gpu_allocated_bytes": 120415232,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.3672703200008982,
+          "peak_gpu_allocated_bytes": 120415232,
+          "peak_gpu_reserved_bytes": 159383552
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.36529195000039183,
+          "peak_gpu_allocated_bytes": 120415232,
+          "peak_gpu_reserved_bytes": 159383552
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 1.6440947850498988e-06
+    },
+    "fryum": {
+      "references": [
+        "fryum/train/good/024.JPG",
+        "fryum/train/good/025.JPG",
+        "fryum/train/good/026.JPG",
+        "fryum/train/good/027.JPG",
+        "fryum/train/good/028.JPG",
+        "fryum/train/good/029.JPG",
+        "fryum/train/good/030.JPG",
+        "fryum/train/good/031.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "fryum/train/good/000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4125495999978739,
+            "score": 0.09894099632898966,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.42149549999885494,
+            "score": 0.11652874946594238,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4186386000001221,
+            "score": 0.12337470054626465,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4158705999943777,
+            "score": 0.10455968777338663,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.41947049999726005,
+            "score": 0.07951481342315674,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.41543169999931706,
+            "score": 0.09512382745742798,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4187017000003834,
+            "score": 0.11992537975311279,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4324389999965206,
+            "score": 0.0963879386583964,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.42113189999508904,
+            "score": 0.09505809148152669,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4109535999959917,
+            "score": 0.12640480200449625,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.41421949999494245,
+            "score": 0.10510043303171794,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.40994789999967907,
+            "score": 0.09735268751780192,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/007.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.423407700000098,
+            "score": 0.07712331612904867,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4300627000047825,
+            "score": 0.09624373912811279,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/008.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.43099509999592556,
+            "score": 0.1482535401980082,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4404216999973869,
+            "score": 0.10749976634979248,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/009.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.41474010000092676,
+            "score": 0.11328280369440714,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.40868249999766704,
+            "score": 0.15080340703328451,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/010.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.41366040000139037,
+            "score": 0.1154140035311381,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4172580000013113,
+            "score": 0.10342713991800943,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/011.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.41486479999730363,
+            "score": 0.12463584343592325,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4150041999964742,
+            "score": 0.18247926235198975,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/014.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4247912999999244,
+            "score": 0.12463341156641643,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4153394000022672,
+            "score": 0.10394241015116373,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/015.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4274362000069232,
+            "score": 0.10721306403477987,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4117037999967579,
+            "score": 0.1700854500134786,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/016.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4173525000005611,
+            "score": 0.11615628004074097,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.42585200000030454,
+            "score": 0.09417819182078044,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.427953600003093,
+            "score": 0.09222749869028728,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4259907000014209,
+            "score": 0.11924082040786743,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.4385389999952167,
+            "score": 0.11413540442784627,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.43279210000036983,
+            "score": 0.09363838036855061,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.43261030000576284,
+            "score": 0.0860566258430481,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.424099899995781,
+            "score": 0.10043015082677205,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.41160800000216113,
+            "score": 0.12208447853724162,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.40787739999359474,
+            "score": 0.0939833958943685,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.4224296000029426,
+            "score": 0.09857728481292724,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.4272281000012299,
+            "score": 0.11728161573410034,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "fryum/train/good/022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.43210759999783477,
+            "score": 0.10373874505360921,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.4415461000025971,
+            "score": 0.08232199748357137,
+            "peak_gpu_allocated_bytes": 126327808,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.4227969249997841,
+          "peak_gpu_allocated_bytes": 126327808,
+          "peak_gpu_reserved_bytes": 159383552
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.42056331999883695,
+          "peak_gpu_allocated_bytes": 126327808,
+          "peak_gpu_reserved_bytes": 159383552
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 6.000200907380071e-07
+    },
+    "pipe_fryum": {
+      "references": [
+        "pipe_fryum/train/good/024.JPG",
+        "pipe_fryum/train/good/025.JPG",
+        "pipe_fryum/train/good/026.JPG",
+        "pipe_fryum/train/good/027.JPG",
+        "pipe_fryum/train/good/028.JPG",
+        "pipe_fryum/train/good/029.JPG",
+        "pipe_fryum/train/good/030.JPG",
+        "pipe_fryum/train/good/031.JPG"
+      ],
+      "measurements": [
+        {
+          "image": "pipe_fryum/train/good/000.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3668510999996215,
+            "score": 0.1042373776435852,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.37632480000320356,
+            "score": 0.14018771052360535,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/001.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3707831000065198,
+            "score": 0.13925495743751526,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.36704090000421274,
+            "score": 0.10891023007306186,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/002.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3506603999994695,
+            "score": 0.11777918989008124,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.34931829999550246,
+            "score": 0.14377155900001526,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/003.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3474547000005259,
+            "score": 0.19450175762176514,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.35101749999739695,
+            "score": 0.1383871923793446,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/004.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3420914000016637,
+            "score": 0.10323569991371849,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3454998000015621,
+            "score": 0.11036360263824463,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/005.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.365082699994673,
+            "score": 0.1289331018924713,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.36448640000162413,
+            "score": 0.10783144560727206,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/007.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.36389449999842327,
+            "score": 0.12925235791639847,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.36093329999857815,
+            "score": 0.1645125448703766,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/008.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3669975000011618,
+            "score": 0.13075092434883118,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.37173149999580346,
+            "score": 0.11213963682001288,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/009.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3516726000016206,
+            "score": 0.09987452897158536,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.34749249999731546,
+            "score": 0.12147289514541626,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/010.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3660758999976679,
+            "score": 0.14792340993881226,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3644870999996783,
+            "score": 0.1250529560175809,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/011.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.37300369999866234,
+            "score": 0.11782798441973599,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3676350000023376,
+            "score": 0.16691628098487854,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/014.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3708907000036561,
+            "score": 0.24528110027313232,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3666984999945271,
+            "score": 0.21494323015213013,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/015.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.34650870000041323,
+            "score": 0.1329923705621199,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3510208000006969,
+            "score": 0.15256482362747192,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/016.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3778840000013588,
+            "score": 0.16398289799690247,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.37891030000173487,
+            "score": 0.13066113537008112,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/017.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.35316859999875305,
+            "score": 0.12476406314156273,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.3412538999982644,
+            "score": 0.17403879761695862,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/018.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3740401999966707,
+            "score": 0.13957029581069946,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.37634309999702964,
+            "score": 0.12235736846923828,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/019.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.3573629000020446,
+            "score": 0.14456334981051358,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.35659229999873787,
+            "score": 0.1747981607913971,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/020.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.3816688000006252,
+            "score": 0.13688412308692932,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.37577410000085365,
+            "score": 0.11479627544229681,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/021.JPG",
+          "order": [
+            "part2_top_1_percent",
+            "part3_top_0_25_percent"
+          ],
+          "part2_top_1_percent": {
+            "seconds": 0.37156550000509014,
+            "score": 0.14131066474047574,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part3_top_0_25_percent": {
+            "seconds": 0.36718240000482183,
+            "score": 0.169282466173172,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        },
+        {
+          "image": "pipe_fryum/train/good/022.JPG",
+          "order": [
+            "part3_top_0_25_percent",
+            "part2_top_1_percent"
+          ],
+          "part3_top_0_25_percent": {
+            "seconds": 0.354992399996263,
+            "score": 0.10564371943473816,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          },
+          "part2_top_1_percent": {
+            "seconds": 0.3532980000018142,
+            "score": 0.08593805811621925,
+            "peak_gpu_allocated_bytes": 119825408,
+            "peak_gpu_reserved_bytes": 159383552
+          }
+        }
+      ],
+      "methods": {
+        "part2_top_1_percent": {
+          "mean_seconds": 0.36232834000002184,
+          "peak_gpu_allocated_bytes": 119825408,
+          "peak_gpu_reserved_bytes": 159383552
+        },
+        "part3_top_0_25_percent": {
+          "mean_seconds": 0.3619561550000071,
+          "peak_gpu_allocated_bytes": 119825408,
+          "peak_gpu_reserved_bytes": 159383552
+        }
+      },
+      "max_abs_score_difference_vs_archived_cpu": 1.1270696466669783e-06
+    }
+  },
+  "num_pairs": 120,
+  "aggregate": {
+    "part2_top_1_percent": {
+      "mean_seconds": 0.41405732583340676,
+      "peak_gpu_allocated_bytes": 126327808,
+      "peak_gpu_reserved_bytes": 159383552
+    },
+    "part3_top_0_25_percent": {
+      "mean_seconds": 0.41369671749986686,
+      "peak_gpu_allocated_bytes": 126327808,
+      "peak_gpu_reserved_bytes": 159383552
+    }
+  }
+}

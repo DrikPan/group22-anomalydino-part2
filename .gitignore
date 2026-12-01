@@ -2,6 +2,8 @@
 data/
 artifacts/anomalydino/
 artifacts/part1_checks/
+artifacts/part1_experiments/
+artifacts/part3_reproduction/
 artifacts/pytest-tmp/
 artifacts/environment.json
 demo_output/
